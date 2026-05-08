@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tata's Yogurt Bar — Coconut Grove, Miami</title>
+<meta name="description" content="Handcrafted Greek frozen yogurt, sweetened only with raw honey. Located in the heart of Coconut Grove, Miami. Clean. Natural. Healthy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #F5EFE3;
+  --warm-white: #FAF7F2;
+  --terracotta: #C17A4A;
+  --terracotta-light: #D9956A;
+  --terracotta-dark: #8B4E27;
+  --olive: #6B7C52;
+  --honey: #C89B3C;
+  --charcoal: #2C2820;
+  --charcoal-mid: #4A4038;
+  --warm-gray: #9C8E82;
+  --border: rgba(44,40,32,0.10);
+  --border-strong: rgba(44,40,32,0.18);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--warm-white);color:var(--charcoal);font-family:'Jost',sans-serif;font-weight:300;overflow-x:hidden;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content:space-between;align-items:center;padding:1.4rem 3rem;transition:background 0.45s,box-shadow 0.45s;}
+nav.scrolled{background:rgba(250,247,242,0.95);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--border);}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:400;letter-spacing:0.06em;color:var(--charcoal);text-decoration:none;}
+.nav-logo span{color:var(--terracotta);font-style:italic;}
+.nav-links{display:flex;gap:2.5rem;list-style:none;align-items:center;}
+.nav-links a{font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--charcoal-mid);text-decoration:none;transition:color 0.2s;}
+.nav-links a:hover{color:var(--terracotta);}
+.nav-cta{background:var(--terracotta);color:var(--warm-white)!important;padding:0.55rem 1.4rem;transition:background 0.2s!important;}
+.nav-cta:hover{background:var(--terracotta-dark)!important;}
+
+/* HERO */
+.hero{height:100vh;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.hero-photo{position:absolute;inset:0;background:url('https://theburnmiami.com/wp-content/uploads/2025/12/544099058_18498707845066894_2861468214691287294_n.jpg') center/cover no-repeat;filter:brightness(0.38) saturate(0.8);}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(44,40,32,0.2) 0%,rgba(44,40,32,0.55) 60%,rgba(44,40,32,0.72) 100%);}
+.hero-content{position:relative;z-index:2;text-align:center;padding:0 2rem;max-width:860px;}
+.hero-eyebrow{font-size:0.68rem;letter-spacing:0.35em;text-transform:uppercase;color:var(--terracotta-light);margin-bottom:1.6rem;opacity:0;transform:translateY(18px);animation:fadeUp 0.9s 0.2s forwards;}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(4rem,10vw,8.5rem);font-weight:300;line-height:0.93;color:#FAF7F2;opacity:0;transform:translateY(28px);animation:fadeUp 1s 0.45s forwards;}
+.hero-title em{font-style:italic;color:var(--terracotta-light);}
+.hero-subtitle{margin-top:2rem;font-size:0.9rem;letter-spacing:0.16em;color:rgba(250,247,242,0.65);text-transform:uppercase;opacity:0;transform:translateY(18px);animation:fadeUp 0.9s 0.75s forwards;}
+.hero-cta{margin-top:3rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;opacity:0;transform:translateY(18px);animation:fadeUp 0.9s 0.95s forwards;}
+.btn-primary{background:var(--terracotta);color:var(--warm-white);border:1px solid var(--terracotta);padding:0.95rem 2.6rem;font-family:'Jost',sans-serif;font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;text-decoration:none;display:inline-block;transition:background 0.25s,transform 0.2s;}
+.btn-primary:hover{background:var(--terracotta-dark);transform:translateY(-2px);}
+.btn-ghost{background:transparent;color:rgba(250,247,242,0.9);border:1px solid rgba(250,247,242,0.4);padding:0.95rem 2.6rem;font-family:'Jost',sans-serif;font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;text-decoration:none;display:inline-block;transition:background 0.25s,border-color 0.25s,transform 0.2s;}
+.btn-ghost:hover{background:rgba(250,247,242,0.1);border-color:rgba(250,247,242,0.7);transform:translateY(-2px);}
+.hero-scroll{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:0.6rem;opacity:0;animation:fadeUp 0.9s 1.4s forwards;}
+.hero-scroll span{font-size:0.6rem;letter-spacing:0.25em;text-transform:uppercase;color:rgba(250,247,242,0.4);}
+.scroll-line{width:1px;height:44px;background:linear-gradient(to bottom,var(--terracotta-light),transparent);animation:scrollPulse 2s ease-in-out infinite;}
+@keyframes scrollPulse{0%,100%{opacity:0.4;}50%{opacity:1;}}
+@keyframes fadeUp{to{opacity:1;transform:translateY(0);}}
+
+/* TICKER */
+.ticker{background:var(--terracotta);overflow:hidden;padding:0.9rem 0;}
+.ticker-track{display:flex;white-space:nowrap;animation:ticker 32s linear infinite;}
+@keyframes ticker{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.ticker-item{font-size:0.65rem;letter-spacing:0.28em;text-transform:uppercase;color:rgba(250,247,242,0.82);padding:0 2.5rem;flex-shrink:0;}
+.ticker-dot{color:rgba(250,247,242,0.35);padding:0 0.3rem;}
+
+/* PRESS BAR */
+.press-bar{background:var(--warm-white);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:1.6rem 3rem;display:flex;align-items:center;justify-content:center;gap:3rem;flex-wrap:wrap;}
+.press-label{font-size:0.6rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--warm-gray);flex-basis:100%;text-align:center;margin-bottom:0.2rem;}
+.press-item{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:400;letter-spacing:0.06em;color:var(--warm-gray);font-style:italic;}
+
+/* SECTIONS */
+section{padding:7rem 3rem;}
+.section-label{font-size:0.62rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--terracotta);margin-bottom:0.9rem;display:block;}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.6rem,4.5vw,4rem);font-weight:300;line-height:1.06;color:var(--charcoal);}
+.section-title em{font-style:italic;color:var(--terracotta);}
+
+/* ABOUT */
+.about-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center;}
+.about-photos{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.about-photo-main{grid-column:1/-1;height:300px;overflow:hidden;}
+.about-photo-main img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.6s;}
+.about-photo-main:hover img{transform:scale(1.03);}
+.about-photo-sm{height:190px;overflow:hidden;}
+.about-photo-sm img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.6s;}
+.about-photo-sm:hover img{transform:scale(1.04);}
+.photo-caption{grid-column:1/-1;font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--warm-gray);text-align:center;padding-top:0.4rem;}
+.about-text p{margin-top:1.6rem;font-size:1rem;line-height:1.9;color:var(--charcoal-mid);}
+.about-founder{margin-top:2.5rem;padding-top:2rem;border-top:1px solid var(--border);display:flex;align-items:center;gap:1rem;}
+.founder-line{width:28px;height:1px;background:var(--terracotta);flex-shrink:0;}
+.founder-text{font-size:0.78rem;letter-spacing:0.06em;color:var(--warm-gray);}
+.founder-text strong{display:block;color:var(--charcoal);font-weight:400;font-size:0.85rem;}
+
+/* GALLERY STRIP */
+.gallery-strip{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:6px;padding:0 3rem 3rem;}
+.gallery-cell{overflow:hidden;height:300px;position:relative;}
+.gallery-cell img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.65s ease;}
+.gallery-cell:hover img{transform:scale(1.05);}
+.gallery-stat{background:var(--terracotta);display:flex;align-items:center;justify-content:center;flex-direction:column;padding:2rem;text-align:center;}
+.gallery-stat-num{font-family:'Cormorant Garamond',serif;font-size:3rem;color:var(--warm-white);font-weight:300;line-height:1;}
+.gallery-stat-label{font-size:0.62rem;letter-spacing:0.22em;text-transform:uppercase;color:rgba(250,247,242,0.7);margin-top:0.5rem;}
+
+/* MENU */
+.menu-section{background:var(--cream);}
+.menu-inner{max-width:1200px;margin:0 auto;}
+.menu-header{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:end;margin-bottom:4rem;}
+.menu-intro{font-size:0.95rem;line-height:1.85;color:var(--warm-gray);margin-top:1rem;}
+.menu-tabs{display:flex;border-bottom:1px solid var(--border-strong);margin-bottom:3rem;overflow-x:auto;}
+.menu-tab{padding:0.9rem 2rem;font-size:0.7rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--warm-gray);cursor:pointer;border:none;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;font-family:'Jost',sans-serif;transition:color 0.2s,border-color 0.2s;white-space:nowrap;}
+.menu-tab.active{color:var(--terracotta);border-bottom-color:var(--terracotta);}
+.menu-tab:hover:not(.active){color:var(--charcoal-mid);}
+.menu-panel{display:none;}
+.menu-panel.active{display:block;}
+
+/* Bowl sizes */
+.bowl-sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:3.5rem;}
+.bowl-size{background:var(--warm-white);padding:2.2rem 2rem;text-align:center;}
+.bowl-size.featured{background:var(--terracotta);}
+.bowl-size-badge{font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;background:rgba(250,247,242,0.2);color:rgba(250,247,242,0.9);padding:0.2rem 0.8rem;display:inline-block;margin-bottom:0.8rem;}
+.bowl-size-name{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:400;color:var(--charcoal);margin-bottom:0.4rem;}
+.bowl-size.featured .bowl-size-name{color:var(--warm-white);}
+.bowl-size-sub{font-size:0.72rem;letter-spacing:0.12em;color:var(--warm-gray);margin-bottom:0.8rem;}
+.bowl-size.featured .bowl-size-sub{color:rgba(250,247,242,0.65);}
+.bowl-size-note{font-size:0.82rem;color:var(--charcoal-mid);line-height:1.65;}
+.bowl-size.featured .bowl-size-note{color:rgba(250,247,242,0.8);}
+
+/* Signature bowls grid */
+.sigs-label{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:400;color:var(--charcoal);margin-bottom:1.5rem;}
+.food-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border);border:1px solid var(--border);}
+.food-card{background:var(--warm-white);padding:2rem 1.8rem;transition:background 0.25s;}
+.food-card:hover{background:var(--cream);}
+.food-tag{font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--terracotta);margin-bottom:0.5rem;display:block;}
+.food-name{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:400;color:var(--charcoal);margin-bottom:0.5rem;}
+.food-desc{font-size:0.82rem;line-height:1.72;color:var(--warm-gray);}
+
+/* Toppings */
+.toppings-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;}
+.toppings-col h3{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:400;color:var(--charcoal);margin-bottom:1.2rem;padding-bottom:0.8rem;border-bottom:1px solid var(--border);}
+.toppings-col h3.sub{font-size:1.15rem;margin-top:2rem;}
+.topping-list{list-style:none;}
+.topping-item{display:flex;align-items:center;padding:0.72rem 0;border-bottom:1px solid var(--border);font-size:0.87rem;color:var(--charcoal-mid);}
+.topping-item:last-child{border-bottom:none;}
+.tdot{width:5px;height:5px;border-radius:50%;background:var(--terracotta);margin-right:0.9rem;flex-shrink:0;}
+.ttag{font-size:0.56rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--olive);border:1px solid var(--olive);padding:0.14rem 0.5rem;margin-left:0.7rem;}
+.toppings-note{margin-top:2rem;padding:1.5rem;background:var(--warm-white);border:1px solid var(--border);font-size:0.82rem;line-height:1.7;color:var(--charcoal-mid);}
+.toppings-note strong{display:block;font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--terracotta);margin-bottom:0.5rem;font-weight:400;}
+
+/* Drinks */
+.drinks-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);}
+.drink-card{background:var(--warm-white);padding:2rem 1.8rem;transition:background 0.25s;}
+.drink-card:hover{background:var(--cream);}
+.drink-name{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:400;color:var(--charcoal);margin-bottom:0.5rem;}
+.drink-desc{font-size:0.82rem;line-height:1.72;color:var(--warm-gray);}
+.drink-tag{display:inline-block;margin-top:0.9rem;font-size:0.56rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--terracotta);border:1px solid var(--terracotta);padding:0.2rem 0.65rem;}
+.drinks-note{margin-top:2rem;padding:2rem;background:var(--warm-white);border:1px solid var(--border);}
+.drinks-note strong{display:block;font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--terracotta);margin-bottom:0.6rem;font-weight:400;}
+.drinks-note p{font-size:0.88rem;line-height:1.8;color:var(--charcoal-mid);}
+
+/* STAR DISH */
+.star-section{padding:0;}
+.star-inner{display:grid;grid-template-columns:1fr 1fr;}
+.star-photo{overflow:hidden;min-height:600px;}
+.star-photo img{width:100%;height:100%;object-fit:cover;display:block;}
+.star-text{background:var(--charcoal);padding:6rem 5rem;display:flex;flex-direction:column;justify-content:center;}
+.star-text .section-label{color:var(--terracotta-light);}
+.star-text .section-title{color:var(--warm-white);margin-top:0.6rem;}
+.star-text p{margin-top:1.6rem;font-size:0.97rem;line-height:1.9;color:rgba(250,247,242,0.68);}
+.star-ingredients{margin-top:2.5rem;display:flex;flex-direction:column;}
+.star-ing{display:flex;align-items:center;gap:1.2rem;font-size:0.85rem;color:rgba(250,247,242,0.72);padding:0.8rem 0;border-bottom:1px solid rgba(250,247,242,0.07);}
+.star-ing:last-child{border-bottom:none;}
+.star-ing-num{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--terracotta-light);width:22px;flex-shrink:0;}
+
+/* REVIEWS */
+.reviews-section{background:var(--charcoal);}
+.reviews-inner{max-width:1200px;margin:0 auto;}
+.reviews-inner .section-label{color:var(--terracotta-light);}
+.reviews-inner .section-title{color:var(--warm-white);}
+.reviews-meta{margin-top:0.8rem;display:flex;align-items:center;gap:0.8rem;font-size:0.78rem;color:var(--warm-gray);}
+.stars-inline{color:var(--honey);letter-spacing:2px;}
+.reviews-grid{margin-top:3.5rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;background:rgba(255,255,255,0.04);}
+.review-card{background:rgba(44,40,32,0.95);padding:2.5rem 2.2rem;border:1px solid rgba(255,255,255,0.05);transition:background 0.3s;position:relative;}
+.review-card:hover{background:rgba(65,55,45,0.7);}
+.r-stars{display:flex;gap:3px;margin-bottom:1.2rem;}
+.r-star{color:var(--honey);font-size:0.82rem;}
+.r-text{font-family:'Cormorant Garamond',serif;font-size:1.06rem;font-weight:300;font-style:italic;line-height:1.8;color:rgba(250,247,242,0.82);}
+.r-author{margin-top:1.5rem;font-size:0.67rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--warm-gray);}
+.r-via{position:absolute;top:2rem;right:2rem;font-size:0.56rem;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.16);}
+
+/* PRESS */
+.press-section{padding:5rem 3rem;border-bottom:1px solid var(--border);}
+.press-inner{max-width:1200px;margin:0 auto;}
+.press-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;margin-top:3rem;}
+.press-card{background:var(--cream);padding:2.2rem 2rem;border:1px solid var(--border);}
+.press-pub{font-size:0.62rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--terracotta);margin-bottom:0.8rem;}
+.press-quote{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-style:italic;line-height:1.72;color:var(--charcoal-mid);}
+
+/* VISIT */
+.visit-section{background:var(--cream);}
+.visit-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.3fr 1fr;gap:5rem;align-items:start;}
+.visit-map-wrap{border:1px solid var(--border);overflow:hidden;height:420px;}
+.visit-map-wrap iframe{width:100%;height:100%;border:none;display:block;}
+.info-block{padding:1.6rem 0;border-bottom:1px solid var(--border);}
+.info-block:first-of-type{border-top:1px solid var(--border);}
+.info-label{font-size:0.6rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--terracotta);margin-bottom:0.5rem;}
+.info-value{font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--charcoal);line-height:1.5;}
+.info-value a{color:var(--terracotta);text-decoration:none;}
+.info-note{margin-top:0.35rem;font-size:0.78rem;color:var(--warm-gray);}
+.hours-table{margin-top:0.5rem;width:100%;border-collapse:collapse;}
+.hours-table td{font-size:0.82rem;color:var(--charcoal-mid);padding:0.22rem 0;}
+.hours-table td:last-child{text-align:right;color:var(--warm-gray);}
+.hours-table tr.closed td{color:var(--warm-gray);opacity:0.6;}
+
+/* CONTACT */
+.contact-section{padding:7rem 3rem;}
+.contact-inner{max-width:820px;margin:0 auto;text-align:center;}
+.contact-inner p.lead{margin-top:1.4rem;font-size:0.98rem;line-height:1.85;color:var(--charcoal-mid);}
+.contact-form{margin-top:3.5rem;text-align:left;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-bottom:1.2rem;}
+.form-full{grid-column:1/-1;}
+.form-group{display:flex;flex-direction:column;gap:0.45rem;}
+.form-group label{font-size:0.62rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--warm-gray);}
+.form-group input,.form-group textarea,.form-group select{background:var(--cream);border:1px solid var(--border-strong);padding:0.9rem 1rem;font-family:'Jost',sans-serif;font-size:0.88rem;color:var(--charcoal);outline:none;transition:border-color 0.2s;border-radius:0;appearance:none;}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--terracotta);}
+.form-group textarea{resize:vertical;min-height:130px;}
+.form-submit{margin-top:1.5rem;text-align:center;}
+.form-submit button{background:var(--terracotta);color:var(--warm-white);border:none;padding:1rem 3.5rem;font-family:'Jost',sans-serif;font-size:0.72rem;letter-spacing:0.22em;text-transform:uppercase;cursor:pointer;transition:background 0.25s,transform 0.2s;}
+.form-submit button:hover{background:var(--terracotta-dark);transform:translateY(-2px);}
+.direct-email{margin-top:2rem;font-size:0.78rem;color:var(--warm-gray);text-align:center;}
+.direct-email a{color:var(--terracotta);}
+
+/* INSTAGRAM CTA */
+.ig-section{background:var(--charcoal);padding:5.5rem 3rem;text-align:center;}
+.ig-eyebrow{font-size:0.65rem;letter-spacing:0.28em;text-transform:uppercase;color:var(--warm-gray);margin-bottom:1.2rem;}
+.ig-handle{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3.5rem);font-weight:300;color:var(--warm-white);}
+.ig-handle a{color:var(--terracotta-light);text-decoration:none;font-style:italic;transition:opacity 0.2s;}
+.ig-handle a:hover{opacity:0.72;}
+.ig-sub{margin-top:0.8rem;font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(156,142,130,0.65);}
+.ig-btn{display:inline-block;margin-top:2.5rem;color:rgba(250,247,242,0.85);border:1px solid rgba(250,247,242,0.25);padding:0.9rem 2.6rem;font-family:'Jost',sans-serif;font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;text-decoration:none;transition:background 0.25s,border-color 0.25s;}
+.ig-btn:hover{background:rgba(250,247,242,0.07);border-color:rgba(250,247,242,0.55);}
+
+/* FOOTER */
+footer{background:#1E1A15;padding:3.5rem 3rem;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:2rem;}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.35rem;color:var(--warm-white);}
+.footer-logo em{font-style:italic;color:var(--terracotta-light);}
+.footer-copy{text-align:center;font-size:0.66rem;letter-spacing:0.1em;color:rgba(156,142,130,0.5);}
+.footer-links{display:flex;gap:2rem;list-style:none;justify-content:flex-end;}
+.footer-links a{font-size:0.67rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--warm-gray);text-decoration:none;transition:color 0.2s;}
+.footer-links a:hover{color:var(--terracotta-light);}
+
+/* REVEAL ANIMATIONS */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity 0.85s ease,transform 0.85s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-left{opacity:0;transform:translateX(-40px);transition:opacity 0.85s ease,transform 0.85s ease;}
+.reveal-left.visible{opacity:1;transform:translateX(0);}
+.reveal-right{opacity:0;transform:translateX(40px);transition:opacity 0.85s ease,transform 0.85s ease;}
+.reveal-right.visible{opacity:1;transform:translateX(0);}
+.d1{transition-delay:0.07s}.d2{transition-delay:0.14s}.d3{transition-delay:0.21s}
+.d4{transition-delay:0.28s}.d5{transition-delay:0.35s}.d6{transition-delay:0.42s}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:1rem 1.5rem;}
+  .nav-links{display:none;}
+  section{padding:4rem 1.2rem;}
+  .about-grid{grid-template-columns:1fr;gap:2.5rem;}
+  .about-photos{grid-template-columns:1fr 1fr;}
+  .about-photo-main{height:220px;}
+  .about-photo-sm{height:140px;}
+  .gallery-strip{grid-template-columns:1fr 1fr;padding:0 1.2rem 1.5rem;gap:4px;}
+  .gallery-cell{height:160px;}
+  .gallery-stat{height:160px;}
+  .gallery-stat-num{font-size:2.2rem;}
+  .menu-header{grid-template-columns:1fr;gap:1rem;}
+  .bowl-sizes{grid-template-columns:1fr;}
+  .toppings-grid{grid-template-columns:1fr;gap:2rem;}
+  .food-grid{grid-template-columns:1fr;}
+  .drinks-grid{grid-template-columns:1fr;}
+  .star-inner{grid-template-columns:1fr;}
+  .star-photo{min-height:260px;}
+  .star-text{padding:3rem 1.5rem;}
+  .star-text .section-title{font-size:2.2rem;}
+  .reviews-grid{grid-template-columns:1fr;}
+  .press-grid{grid-template-columns:1fr;}
+  .visit-inner{grid-template-columns:1fr;gap:2.5rem;}
+  .visit-map-wrap{height:280px;}
+  .form-row{grid-template-columns:1fr;}
+  footer{grid-template-columns:1fr;text-align:center;gap:1.2rem;padding:2.5rem 1.5rem;}
+  .footer-links{justify-content:center;flex-wrap:wrap;gap:1.2rem;}
+  .contact-inner{text-align:left;}
+  .press-bar{gap:1.2rem;padding:1.2rem;}
+  .hero-title{font-size:clamp(3.2rem,14vw,5rem);}
+  .ig-handle{font-size:1.8rem;}
+}
+
+@media(max-width:480px){
+  nav{padding:0.9rem 1rem;}
+  .nav-logo{font-size:1.05rem;}
+  section{padding:3.5rem 1rem;}
+  .hero-title{font-size:clamp(2.8rem,16vw,4rem);}
+  .hero-subtitle{font-size:0.75rem;letter-spacing:0.1em;}
+  .hero-cta{flex-direction:column;align-items:center;gap:0.8rem;}
+  .btn-primary,.btn-ghost{width:100%;text-align:center;padding:1rem;}
+  .section-title{font-size:2.2rem;}
+  .about-photos{grid-template-columns:1fr;}
+  .about-photo-sm{display:none;}
+  .about-photo-main{height:240px;}
+  .gallery-strip{grid-template-columns:1fr 1fr;gap:3px;}
+  .gallery-cell{height:130px;}
+  .gallery-stat{height:130px;}
+  .gallery-stat-num{font-size:1.8rem;}
+  .menu-tabs{gap:0;}
+  .menu-tab{padding:0.75rem 1rem;font-size:0.62rem;}
+  .bowl-size{padding:1.5rem 1.2rem;}
+  .food-card,.drink-card{padding:1.5rem 1.2rem;}
+  .toppings-col h3{font-size:1.2rem;}
+  .star-text{padding:2.5rem 1rem;}
+  .star-text .section-title{font-size:2rem;}
+  .review-card{padding:1.8rem 1.5rem;}
+  .r-text{font-size:0.95rem;}
+  .press-card{padding:1.5rem 1.2rem;}
+  .visit-map-wrap{height:240px;}
+  .info-value{font-size:1rem;}
+  .hours-table td{font-size:0.75rem;}
+  .form-group input,.form-group textarea,.form-group select{font-size:0.82rem;}
+  footer{padding:2rem 1rem;}
+  .footer-logo{font-size:1.1rem;}
+  .ig-handle{font-size:1.5rem;}
+  .ig-section{padding:4rem 1.2rem;}
+  .ticker-item{padding:0 1.5rem;font-size:0.6rem;}
+  .press-bar{flex-direction:column;gap:0.5rem;text-align:center;}
+  .press-item{font-size:0.85rem;}
+  .hero-scroll{display:none;}
+  .r-via{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">Tata's <span>Yogurt Bar</span></a>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#story">Story</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#visit">Visit</a></li>
+    <li><a href="#contact" class="nav-cta">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-photo"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Est. February 2026 &nbsp;·&nbsp; Coconut Grove, Miami</p>
+    <h1 class="hero-title">Pure.<br><em>Natural.</em><br>Greek.</h1>
+    <p class="hero-subtitle">Handcrafted frozen yogurt — sweetened only with raw honey</p>
+    <div class="hero-cta">
+      <a href="#menu" class="btn-primary">View the Menu</a>
+      <a href="#visit" class="btn-ghost">Find Us</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Discover</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ticker-item">Clean Ingredients</span><span class="ticker-dot">·</span>
+    <span class="ticker-item">No Refined Sugar</span><span class="ticker-dot">·</span>
+    <span class="ticker-item">Raw Honey Sweetened</span><span class="ticker-dot">·</span>
+    <span class="ticker-item">Handcrafted Daily</span><span class="ticker-dot">·</span>
+    <span class="ticker-item">Mediterranean Inspired</span><span class="ticker-dot">·</span>
+    <span class="ticker-item">Coconut Grove</span><span class="ticker-dot">·</span>
+    <span class="ticker-item">Greek Frozen Yogurt</span><span class="ticker-dot">·</span>
+    <span class="ticker-item">Fresh Toppings</span><span class="ticker-dot">·</span>
+    <span class="ticker-item">Clean Ingredients</span><span class="ticker-dot">·</span>
+    <span class="ticker-item">No Refined Sugar</span><span class="ticker-dot">·</span>
+    <span class="ticker-item">Raw Honey Sweetened</span><span class="ticker-dot">·</span>
+    <span class="ticker-item">Handcrafted Daily</span><span class="ticker-dot">·</span>
+    <span class="ticker-item">Mediterranean Inspired</span><span class="ticker-dot">·</span>
+    <span class="ticker-item">Coconut Grove</span><span class="ticker-dot">·</span>
+    <span class="ticker-item">Greek Frozen Yogurt</span><span class="ticker-dot">·</span>
+    <span class="ticker-item">Fresh Toppings</span><span class="ticker-dot">·</span>
+  </div>
+</div>
+
+<!-- PRESS BAR -->
+<div class="press-bar">
+  <p class="press-label">As featured in</p>
+  <span class="press-item">Miami New Times</span>
+  <span style="color:var(--border-strong);font-size:1.2rem;">|</span>
+  <span class="press-item">The Burn Miami</span>
+  <span style="color:var(--border-strong);font-size:1.2rem;">|</span>
+  <span class="press-item">Business Debut</span>
+  <span style="color:var(--border-strong);font-size:1.2rem;">|</span>
+  <span class="press-item">Miami New Times Best Froyo 2026</span>
+</div>
+
+<!-- STORY -->
+<section id="story">
+  <div class="about-grid">
+    <div class="about-photos reveal-left">
+      <div class="about-photo-main">
+        <img src="https://theburnmiami.com/wp-content/uploads/2026/02/Tatas.jpg" alt="Tata's house-baked brownie and yogurt bowl" loading="lazy">
+      </div>
+      <div class="about-photo-sm">
+        <img src="https://theburnmiami.com/wp-content/uploads/2025/12/545282273_18498707872066894_6655005251200659671_n-300x233.jpg" alt="Tata's Coconut Grove interior design" loading="lazy">
+      </div>
+      <div class="about-photo-sm">
+        <img src="https://theburnmiami.com/wp-content/uploads/2025/12/544099058_18498707845066894_2861468214691287294_n.jpg" alt="Tata's yogurt bowl with honey drizzle" loading="lazy">
+      </div>
+      <p class="photo-caption">2992 McFarlane Rd · Coconut Grove, Miami</p>
+    </div>
+    <div class="about-text reveal-right">
+      <span class="section-label">Our Story</span>
+      <h2 class="section-title">Born from love,<br><em>named for grandfather</em></h2>
+      <p>Tata's Yogurt Bar is Coconut Grove's most talked-about new opening of 2026 — a place born from Rafaella Pastor Ferrari's desire to bring something truly clean and beautiful to Miami. Named as a personal tribute to her grandfather ("Tata"), the bar opened its doors on February 3, 2026.</p>
+      <p>Our concept is simple: take the finest Greek yogurt base, made in-house daily without a drop of refined sugar, and let honest ingredients do the work. We are not a froyo chain. We are a yogurt bar — European in spirit, Miami in soul.</p>
+      <p>Designed to make you stay — booth seating, a calm atmosphere, coffee and matcha on the menu. A place you come back to without thinking about it.</p>
+      <div class="about-founder">
+        <div class="founder-line"></div>
+        <div class="founder-text">
+          <strong>Rafaella Pastor Ferrari</strong>
+          Founder & Creator — Tata's Yogurt Bar, Miami
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY STRIP -->
+<div class="gallery-strip">
+  <div class="gallery-cell reveal d1">
+    <img src="https://theburnmiami.com/wp-content/uploads/2026/02/Tatas.jpg" alt="Tata's yogurt and brownie" loading="lazy">
+  </div>
+  <div class="gallery-cell reveal d2">
+    <img src="https://theburnmiami.com/wp-content/uploads/2025/12/544099058_18498707845066894_2861468214691287294_n.jpg" alt="Yogurt bowl with honey" loading="lazy">
+  </div>
+  <div class="gallery-cell reveal d3">
+    <img src="https://theburnmiami.com/wp-content/uploads/2025/12/545282273_18498707872066894_6655005251200659671_n-300x233.jpg" alt="Tata's interior" loading="lazy">
+  </div>
+  <div class="gallery-cell gallery-stat reveal d4">
+    <p class="gallery-stat-num">8K+</p>
+    <p class="gallery-stat-label">Instagram followers<br>since Feb 2026</p>
+  </div>
+</div>
+
+<!-- MENU -->
+<section id="menu" class="menu-section">
+  <div class="menu-inner">
+    <div class="menu-header reveal">
+      <div>
+        <span class="section-label">The Menu</span>
+        <h2 class="section-title">Simple things,<br><em>done beautifully</em></h2>
+      </div>
+      <p class="menu-intro">Every item starts with one commitment — clean, natural ingredients your body recognizes. No artificial sweeteners, no fillers. Just real food, crafted in-house every morning from scratch.</p>
+    </div>
+
+    <div class="menu-tabs reveal">
+      <button class="menu-tab active" onclick="switchTab('bowls',this)">Yogurt Bowls</button>
+      <button class="menu-tab" onclick="switchTab('toppings',this)">Toppings</button>
+      <button class="menu-tab" onclick="switchTab('drinks',this)">Drinks & Smoothies</button>
+      <button class="menu-tab" onclick="switchTab('baked',this)">Morning & Baked</button>
+    </div>
+
+    <!-- BOWLS -->
+    <div class="menu-panel active" id="tab-bowls">
+      <div class="bowl-sizes">
+        <div class="bowl-size">
+          <p class="bowl-size-name">Small</p>
+          <p class="bowl-size-sub">1 topping included</p>
+          <p class="bowl-size-note">Perfect for a quick stop. One topping included — add more à la carte. The tart base is enough on its own.</p>
+        </div>
+        <div class="bowl-size featured">
+          <p class="bowl-size-badge">Most Popular</p>
+          <p class="bowl-size-name">Regular</p>
+          <p class="bowl-size-sub">2 toppings included</p>
+          <p class="bowl-size-note">Our most ordered size. Enough to build a proper bowl with real layers of flavor and texture.</p>
+        </div>
+        <div class="bowl-size">
+          <p class="bowl-size-name">Large</p>
+          <p class="bowl-size-sub">3 toppings included</p>
+          <p class="bowl-size-note">For the full Tata's experience. This is what regulars order on their second visit.</p>
+        </div>
+      </div>
+      <p class="sigs-label">Signature Combinations</p>
+      <div class="food-grid">
+        <div class="food-card">
+          <span class="food-tag">House Specialty</span>
+          <p class="food-name">The Tata's Classic</p>
+          <p class="food-desc">Tart yogurt base · Greek extra-virgin olive oil · raw honey · Maldon sea salt flakes. Rafaella's personal favorite, unchanged since day one — the dish that defines us.</p>
+        </div>
+        <div class="food-card">
+          <p class="food-name">Honey Pistachio</p>
+          <p class="food-desc">Tart yogurt base · raw honey · crushed pistachios. Our most-praised combination in reviews. The honey sweetens perfectly without overriding the natural tang.</p>
+        </div>
+        <div class="food-card">
+          <p class="food-name">Hazelnut Chocolate</p>
+          <p class="food-desc">Tart yogurt base · homemade hazelnut chocolate sauce · cacao nibs. The sauce is made from scratch in-house. It sells out regularly — come early.</p>
+        </div>
+        <div class="food-card">
+          <p class="food-name">Cacao & Brownie</p>
+          <p class="food-desc">Tart yogurt base · cacao nibs · house-baked dark chocolate brownie crumble. Rich, clean, and indulgent — without the guilt.</p>
+        </div>
+        <div class="food-card">
+          <p class="food-name">Almond Butter & Banana</p>
+          <p class="food-desc">Tart yogurt base · almond butter · fresh banana · honey drizzle. A clean, protein-rich bowl that works equally well as breakfast or dessert.</p>
+        </div>
+        <div class="food-card">
+          <p class="food-name">Build Your Own</p>
+          <p class="food-desc">Start with the tart base and choose your toppings. One topping included with small; add more à la carte. Ask the team for their current recommendations.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOPPINGS -->
+    <div class="menu-panel" id="tab-toppings">
+      <div class="toppings-grid">
+        <div class="toppings-col">
+          <h3>Sweeteners & Sauces</h3>
+          <ul class="topping-list">
+            <li class="topping-item"><div class="tdot"></div>Raw Honey<span class="ttag">Signature</span></li>
+            <li class="topping-item"><div class="tdot"></div>Homemade Hazelnut Chocolate Sauce<span class="ttag">Fan Fave</span></li>
+            <li class="topping-item"><div class="tdot"></div>Greek Extra-Virgin Olive Oil<span class="ttag">Signature</span></li>
+            <li class="topping-item"><div class="tdot"></div>Chocolate Drizzle</li>
+            <li class="topping-item"><div class="tdot"></div>Almond Butter</li>
+          </ul>
+          <h3 class="sub">Fresh Fruit</h3>
+          <ul class="topping-list">
+            <li class="topping-item"><div class="tdot"></div>Fresh Banana</li>
+            <li class="topping-item"><div class="tdot"></div>Fresh Blueberries</li>
+            <li class="topping-item"><div class="tdot"></div>Seasonal Fresh Fruit</li>
+          </ul>
+        </div>
+        <div class="toppings-col">
+          <h3>Nuts, Seeds & Crunch</h3>
+          <ul class="topping-list">
+            <li class="topping-item"><div class="tdot"></div>Crushed Pistachios<span class="ttag">Fan Fave</span></li>
+            <li class="topping-item"><div class="tdot"></div>Cacao Nibs</li>
+            <li class="topping-item"><div class="tdot"></div>Dark Chocolate Brownie Crumble</li>
+          </ul>
+          <h3 class="sub">Finishing Touches</h3>
+          <ul class="topping-list">
+            <li class="topping-item"><div class="tdot"></div>Maldon Sea Salt Flakes<span class="ttag">Signature</span></li>
+            <li class="topping-item"><div class="tdot"></div>Nut Butter Swirl</li>
+          </ul>
+          <div class="toppings-note">
+            <strong>Good to know</strong>
+            Small bowls come with 1 topping. Add more à la carte. Popular items — especially the hazelnut sauce — sell out daily. The team updates availability in real time on <a href="https://instagram.com/tatasmiami" target="_blank" style="color:var(--terracotta);">@tatasmiami</a>.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DRINKS -->
+    <div class="menu-panel" id="tab-drinks">
+      <div class="drinks-grid">
+        <div class="drink-card">
+          <p class="drink-name">Smoothies</p>
+          <p class="drink-desc">Blended with our Greek yogurt base and clean ingredients. Banana, blueberries, almond butter, and more. Sweetened with raw honey only — thick, tart, and genuinely filling.</p>
+          <span class="drink-tag">Honey Sweetened</span>
+        </div>
+        <div class="drink-card">
+          <p class="drink-name">Coffee</p>
+          <p class="drink-desc">Hot or iced — grab a coffee and stay a while. We designed the space exactly for that. Good product, good atmosphere, no rush. Available hot and iced.</p>
+          <span class="drink-tag">Hot & Iced</span>
+        </div>
+        <div class="drink-card">
+          <p class="drink-name">Matcha</p>
+          <p class="drink-desc">A clean, earthy matcha — hot or iced. Pairs beautifully with a tart yogurt bowl. The European café experience, in the heart of Coconut Grove.</p>
+          <span class="drink-tag">Hot & Iced</span>
+        </div>
+        <div class="drink-card">
+          <p class="drink-name">Fresh Coconuts</p>
+          <p class="drink-desc">Whole fresh coconuts with the water still inside. The perfect Miami afternoon cool-down. Sourced fresh, served cold. Especially popular on hot days.</p>
+          <span class="drink-tag">Seasonal</span>
+        </div>
+      </div>
+      <div class="drinks-note">
+        <strong>Smoothie Bases</strong>
+        <p>All smoothies are built on our handcrafted tart Greek yogurt base — the same one in the bowls. Current mix-ins include banana, blueberries, almond butter, raw honey, and seasonal fruits. Ask the team about the rotating specials when you visit.</p>
+      </div>
+    </div>
+
+    <!-- MORNING & BAKED -->
+    <div class="menu-panel" id="tab-baked">
+      <div class="food-grid">
+        <div class="food-card">
+          <span class="food-tag">Morning Menu</span>
+          <p class="food-name">Overnight Oats</p>
+          <p class="food-desc">Made fresh daily with clean ingredients. Topped with seasonal fruit and a drizzle of honey. A proper, nourishing start — available from opening until sold out.</p>
+        </div>
+        <div class="food-card">
+          <span class="food-tag">Morning Menu</span>
+          <p class="food-name">Chia Pudding</p>
+          <p class="food-desc">Thick, creamy chia pudding made overnight. Light but genuinely satisfying — naturally protein-rich and free of anything artificial.</p>
+        </div>
+        <div class="food-card">
+          <span class="food-tag">Baked In-House</span>
+          <p class="food-name">Dark Chocolate Brownie</p>
+          <p class="food-desc">Rich, fudgy dark chocolate, baked in small batches each morning. Available whole or crumbled as a yogurt bowl topping. When they're gone, they're gone for the day.</p>
+        </div>
+        <div class="food-card">
+          <span class="food-tag">Baked In-House</span>
+          <p class="food-name">Coffee Cake</p>
+          <p class="food-desc">A warm, more indulgent option for those who want something to pair with their coffee or matcha. Baked fresh daily, available while supplies last.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STAR DISH -->
+<section class="star-section">
+  <div class="star-inner">
+    <div class="star-photo reveal-left">
+      <img src="https://theburnmiami.com/wp-content/uploads/2025/12/544099058_18498707845066894_2861468214691287294_n.jpg" alt="The Tata's Classic — olive oil, honey, sea salt" loading="lazy">
+    </div>
+    <div class="star-text reveal-right">
+      <span class="section-label">House Specialty</span>
+      <h2 class="section-title">The dish that<br><em>started it all</em></h2>
+      <p>If you try one thing at Tata's, let it be this. Three ingredients paired together for centuries in Mediterranean cuisine — on our tart, in-house Greek frozen yogurt base. Rafaella's personal favorite, and the one that defines everything we stand for.</p>
+      <div class="star-ingredients">
+        <div class="star-ing"><span class="star-ing-num">01</span>Tart homemade Greek frozen yogurt base</div>
+        <div class="star-ing"><span class="star-ing-num">02</span>Greek extra-virgin olive oil</div>
+        <div class="star-ing"><span class="star-ing-num">03</span>Raw, unprocessed honey</div>
+        <div class="star-ing"><span class="star-ing-num">04</span>Maldon sea salt flakes</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="reviews-section">
+  <div class="reviews-inner">
+    <span class="section-label reveal">What People Are Saying</span>
+    <h2 class="section-title reveal">The Grove<br><em>is talking</em></h2>
+    <div class="reviews-meta reveal">
+      <span class="stars-inline">★★★★★</span>
+      <span>Highly rated on Yelp · Coconut Grove's most-watched new opening of 2026</span>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card reveal d1">
+        <div class="r-stars"><span class="r-star">★</span><span class="r-star">★</span><span class="r-star">★</span><span class="r-star">★</span><span class="r-star">★</span></div>
+        <p class="r-text">"Conveniently located in the heart of Coconut Grove, this place packs a punch. Girls taking orders were extremely nice. The honey pistachio was wayyy better — I recommend getting honey to sweeten it. The yogurt is literally plain yogurt so it is not artificially sweetened. I will DEFINITELY be returning."</p>
+        <p class="r-author">— Verified Yelp Review · Feb 2026</p>
+        <span class="r-via">Yelp</span>
+      </div>
+      <div class="review-card reveal d2">
+        <div class="r-stars"><span class="r-star">★</span><span class="r-star">★</span><span class="r-star">★</span><span class="r-star">★</span><span class="r-star">★</span></div>
+        <p class="r-text">"Came in during the weekend and absolutely loved the vibe of Tata's. Located in the heart of Coconut Grove, this spot is the perfect place for a 'better for you' sweet treat. The line was long but worth every minute of the wait."</p>
+        <p class="r-author">— Verified Yelp Review · Mar 2026</p>
+        <span class="r-via">Yelp</span>
+      </div>
+      <div class="review-card reveal d3">
+        <div class="r-stars"><span class="r-star">★</span><span class="r-star">★</span><span class="r-star">★</span><span class="r-star">★</span><span class="r-star">★</span></div>
+        <p class="r-text">"Tata's is different from the typical frozen yogurt or gelato place — they serve something genuinely tart, genuinely clean, genuinely different. A rare thing in Miami. I'll be back."</p>
+        <p class="r-author">— Verified Yelp Review · Mar 2026</p>
+        <span class="r-via">Yelp</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRESS -->
+<section class="press-section">
+  <div class="press-inner">
+    <span class="section-label reveal">Press</span>
+    <h2 class="section-title reveal">Miami is <em>paying attention</em></h2>
+    <div class="press-grid">
+      <div class="press-card reveal d1">
+        <p class="press-pub">Miami New Times</p>
+        <p class="press-quote">"The result feels less like a froyo shop and more like a neighborhood café that happens to specialize in yogurt — and that's exactly what makes it work."</p>
+      </div>
+      <div class="press-card reveal d2">
+        <p class="press-pub">Business Debut</p>
+        <p class="press-quote">"Our product is grab and go, but we put a lot of effort into creating a very good atmosphere where people can sit, work, grab a coffee, and stay for a while." — Rafaella Pastor Ferrari</p>
+      </div>
+      <div class="press-card reveal d3">
+        <p class="press-pub">The Burn Miami</p>
+        <p class="press-quote">"A new upscale frozen yogurt shop has opened in Coconut Grove — and it's already one of the neighborhood's most talked-about new arrivals of the year."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section id="visit" class="visit-section">
+  <div class="visit-inner">
+    <div class="reveal-left">
+      <span class="section-label">Find Us</span>
+      <h2 class="section-title" style="margin-bottom:2rem;">Come see us<br><em>in the Grove</em></h2>
+      <div class="visit-map-wrap">
+        <iframe
+          title="Tata's Yogurt Bar — 2992 McFarlane Rd, Coconut Grove"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3594.687!2d-80.24313!3d25.72601!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88d9b7cf993bd363%3A0x65f4c53bfa66bea6!2s2992%20McFarlane%20Rd%2C%20Miami%2C%20FL%2033133!5e0!3m2!1sen!2sus!4v1700000000000"
+          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+    <div class="reveal-right" style="padding-top:5.5rem;">
+      <div class="info-block">
+        <p class="info-label">Address</p>
+        <p class="info-value">2992 McFarlane Rd<br>Coconut Grove, Miami, FL 33133</p>
+        <p class="info-note">Across from CocoWalk · former Juicense space</p>
+      </div>
+      <div class="info-block">
+        <p class="info-label">Hours</p>
+        <table class="hours-table">
+          <tr class="closed"><td>Monday</td><td>Closed</td></tr>
+          <tr><td>Tuesday – Thursday</td><td>11:00 AM – 8:00 PM</td></tr>
+          <tr><td>Friday – Saturday</td><td>11:00 AM – 9:00 PM</td></tr>
+          <tr><td>Sunday</td><td>11:00 AM – 8:00 PM</td></tr>
+        </table>
+        <p class="info-note" style="margin-top:0.5rem;">Hours may vary — check <a href="https://instagram.com/tatasmiami" target="_blank" style="color:var(--terracotta);">@tatasmiami</a> for updates</p>
+      </div>
+      <div class="info-block">
+        <p class="info-label">Instagram</p>
+        <p class="info-value"><a href="https://instagram.com/tatasmiami" target="_blank">@tatasmiami</a></p>
+        <p class="info-note">Daily specials · sold-out alerts · new drops · 8K+ followers</p>
+      </div>
+      <div class="info-block">
+        <p class="info-label">Seating</p>
+        <p class="info-value">Indoor booth & table seating</p>
+        <p class="info-note">Outdoor seating pending city approval · grab & go always welcome</p>
+      </div>
+      <div class="info-block">
+        <p class="info-label">Contact</p>
+        <p class="info-value"><a href="mailto:hello@tatasyogurtbar.com">hello@tatasyogurtbar.com</a></p>
+        <p class="info-note">Catering, events, press & general inquiries</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="contact-inner">
+    <span class="section-label reveal">Get in Touch</span>
+    <h2 class="section-title reveal">Catering, events,<br><em>or just say hello</em></h2>
+    <p class="lead reveal">Whether you're inquiring about catering, a private event, press, or just have a question about the menu — we'd love to hear from you.</p>
+    <form class="contact-form reveal" id="contactForm">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" name="name" placeholder="Full name" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="you@email.com" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" placeholder="(305) 000-0000">
+        </div>
+        <div class="form-group">
+          <label for="subject">Topic</label>
+          <select id="subject" name="subject">
+            <option value="">Select a topic</option>
+            <option value="catering">Catering Inquiry</option>
+            <option value="event">Private Event</option>
+            <option value="press">Press / Media</option>
+            <option value="partnership">Partnership</option>
+            <option value="general">General Question</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group form-full">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Tell us a bit about your inquiry..."></textarea>
+        </div>
+      </div>
+      <div class="form-submit">
+        <button type="submit">Send Message</button>
+      </div>
+    </form>
+    <p class="direct-email reveal">Or email directly — <a href="mailto:hello@tatasyogurtbar.com">hello@tatasyogurtbar.com</a></p>
+  </div>
+</section>
+
+<!-- INSTAGRAM CTA -->
+<div class="ig-section">
+  <p class="ig-eyebrow reveal">Follow Our Journey</p>
+  <p class="ig-handle reveal">Find us on Instagram at<br><a href="https://instagram.com/tatasmiami" target="_blank">@tatasmiami</a></p>
+  <p class="ig-sub reveal">Daily specials · sold-out alerts · new toppings · Grove life</p>
+  <a href="https://instagram.com/tatasmiami" target="_blank" class="ig-btn reveal">Follow on Instagram</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Tata's <em>Yogurt Bar</em></div>
+  <p class="footer-copy">© 2026 Tata's Yogurt Bar<br>2992 McFarlane Rd · Coconut Grove, Miami, FL 33133</p>
+  <ul class="footer-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#story">Story</a></li>
+    <li><a href="#visit">Visit</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="https://instagram.com/tatasmiami" target="_blank">Instagram</a></li>
+  </ul>
+</footer>
+
+<script>
+// Nav scroll
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Intersection observer reveals
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el => obs.observe(el));
+
+// Menu tabs
+function switchTab(id, btn) {
+  document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// Contact form → mailto
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const name = document.getElementById('name').value;
+  const email = document.getElementById('email').value;
+  const phone = document.getElementById('phone').value;
+  const subject = document.getElementById('subject').value;
+  const message = document.getElementById('message').value;
+  const body = `Name: ${name}\nEmail: ${email}\nPhone: ${phone}\nTopic: ${subject}\n\n${message}`;
+  window.location.href = `mailto:hello@tatasyogurtbar.com?subject=Inquiry from ${encodeURIComponent(name)} — ${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+});
+</script>
+</body>
+</html>
